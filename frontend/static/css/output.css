@@ -944,8 +944,14 @@
   .\[\&_tr\:nth-child\(odd\)\]\:bg-gray-300 tr:nth-child(odd) {
     background-color: var(--color-gray-300);
   }
+  .\[\&_tr\:nth-child\(odd\)\]\:bg-primary tr:nth-child(odd) {
+    background-color: var(--color-primary);
+  }
   .\[\&_tr\:nth-child\(odd\)\]\:text-black tr:nth-child(odd) {
     color: var(--color-black);
+  }
+  .\[\&_tr\:nth-child\(odd\)\]\:text-white tr:nth-child(odd) {
+    color: var(--color-white);
   }
 }
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");

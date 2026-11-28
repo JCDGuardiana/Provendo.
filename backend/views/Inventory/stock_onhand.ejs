@@ -81,6 +81,7 @@
               <tr>
                 <th class="p-4 sticky top-0">Id</th>
                 <th class="p-4 sticky top-0">Product name</th>
+                <th class="p-4 sticky top-0">Product brand</th>
                 <th class="p-4 sticky top-0">Product code</th>
                 <th class="p-4 sticky top-0">Unit</th>
                 <th class="p-4 sticky top-0">Stocks</th>
@@ -92,7 +93,7 @@
             </thead>
             <tbody
               id="product_table"
-              class="font-fragment-mono text-sm text-center [&_tr:nth-child(odd)]:bg-gray-300 [&_tr:nth-child(odd)]:text-black [&_tr:nth-child(even)]:bg-white [&_tr:nth-child(even)]:text-primary"
+              class="font-fragment-mono text-sm text-center [&_tr:nth-child(odd)]:bg-primary [&_tr:nth-child(odd)]:text-white [&_tr:nth-child(even)]:bg-white [&_tr:nth-child(even)]:text-primary"
             ></tbody>
           </table>
         </div>
@@ -142,6 +143,7 @@
               method="POST"
               class="flex h-full flex-col gap-5"
             >
+              <!-- Identity -->
               <div class="grid grid-cols-2 gap-5">
                 <div class="input-container flex flex-col gap-1">
                   <label for="product_name">Product name</label>
@@ -163,7 +165,17 @@
                 </div>
               </div>
 
+              <!-- Classification -->
               <div class="grid grid-cols-2 gap-5">
+                <div class="input-container flex flex-col gap-1">
+                  <label for="product_brand">Product brand</label>
+                  <input
+                    type="text"
+                    id="product_brand"
+                    name="product_brand"
+                    class="rounded-md border border-gray-300 px-3 py-2"
+                  />
+                </div>
                 <div class="input-container flex flex-col gap-1">
                   <label for="unit">Unit</label>
                   <input
@@ -173,21 +185,12 @@
                     class="rounded-md border border-gray-300 px-3 py-2"
                   />
                 </div>
-                <div class="input-container flex flex-col gap-1">
-                  <label for="stocks">Stocks</label>
-                  <input
-                    type="number"
-                    id="stocks"
-                    name="stocks"
-                    min="0"
-                    class="rounded-md border border-gray-300 px-3 py-2"
-                  />
-                </div>
               </div>
 
+              <!-- Pricing -->
               <div class="grid grid-cols-2 gap-5">
                 <div class="input-container flex flex-col gap-1">
-                  <label for="cost_price">Product cost price</label>
+                  <label for="product_cost_price">Product cost price</label>
                   <input
                     type="number"
                     id="product_cost_price"
@@ -210,7 +213,18 @@
                 </div>
               </div>
 
+              <!-- Inventory -->
               <div class="grid grid-cols-2 gap-5">
+                <div class="input-container flex flex-col gap-1">
+                  <label for="stocks">Stocks</label>
+                  <input
+                    type="number"
+                    id="stocks"
+                    name="stocks"
+                    min="0"
+                    class="rounded-md border border-gray-300 px-3 py-2"
+                  />
+                </div>
                 <div class="input-container flex flex-col gap-1">
                   <label for="reorder">Reorder level</label>
                   <input

@@ -16,6 +16,7 @@ add_product_form.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const product_name = document.getElementById("product_name").value.trim();
+  const product_brand = document.getElementById("product_brand").value.trim();
   const product_code = document.getElementById("product_code").value.trim(); 
   const unit = document.getElementById("unit").value.trim(); 
   const stock = document.getElementById("stocks").value.trim(); 
@@ -30,7 +31,7 @@ add_product_form.addEventListener('submit', async (e) => {
     const res = await fetch(url, {
       method: editId ? "PUT" : "POST", 
       headers: {"Content-Type" : "application/json"}, 
-      body:JSON.stringify({product_name, product_code, unit, stock, cost_price, price, stock_level})
+      body:JSON.stringify({product_name, product_brand,product_code, unit, stock, cost_price, price, stock_level})
     }); 
 
 
@@ -87,6 +88,7 @@ function renderProduct(p) {
   const data = [
     tbody.children.length + 1, 
     p.product_name, 
+    p.product_brand,
     p.product_code,
     p.product_unit, 
     p.stock, 
@@ -192,6 +194,7 @@ function editModal(id){
   editId = id;
 
   const product_name = document.getElementById("product_name").value  = p.product_name;
+  const product_brand = document.getElementById("product_brand").value = p.product_brand;
   const product_code = document.getElementById("product_code").value  = p.product_code; 
   const unit = document.getElementById("unit").value = p.product_unit; 
   const stock = document.getElementById("stocks").value = p.stock; 
@@ -211,12 +214,13 @@ function update_row(p){
   if(!row) return; 
 
   row.children[1].textContent = p.product_name;
-  row.children[2].textContent = p.product_code;
-  row.children[3].textContent = p.product_unit;
-  row.children[4].textContent = p.stock;
-  row.children[5].textContent = p.product_cost_price;
-  row.children[6].textContent = "₱" + p.product_selling_price;
-  row.children[7].textContent = p.stock_level;
+  row.children[2].textContent = p.product_brand;
+  row.children[3].textContent = p.product_code;
+  row.children[4].textContent = p.product_unit;
+  row.children[5].textContent = p.stock;
+  row.children[6].textContent = p.product_cost_price;
+  row.children[7].textContent = "₱" + p.product_selling_price;
+  row.children[8].textContent = p.stock_level;
 }
 
 const deleteProduct = async (id, row) => {
@@ -225,14 +229,26 @@ const deleteProduct = async (id, row) => {
   try{
     const res = await fetch(`/inventory/delete_product/${id}`, {method: "DELETE"}); 
 
+    const data = await res.json()
+
+     if (!res.ok) {
+      errormsg.textContent = data.message;
+      errormsg.classList.remove("hidden");
+      setTimeout(() => errormsg.classList.add("hidden"), 2000);
+      return;
+    }
+
+
+
     row.remove();
     product.delete(id); 
-    renumberRow(); 
     successmsg.textContent = "Deleted successfully"; 
   }catch(error){
     console.log(error)
   }
 }
+
+
 
 search_product.addEventListener("input", () => {
     const input = search_product.value.trim().toLowerCase(); 
@@ -254,9 +270,9 @@ search_product.addEventListener("input", () => {
 
     //if no product exist 
     let noResult = document.getElementById("no-result"); 
-    const showResult = result === 0 & input === ""
-    if(noResult){
-      noResult = document.createElement("tr");
+    const showResult = result === 0 && input !== ""
+    if(noResult && !noResult){
+    noResult = document.createElement("tr");
     noResult.id = "no-results-row";
     noResult.innerHTML = `<td colspan="9" class="p-4">No products found</td>`;
     tbody.appendChild(noResult);

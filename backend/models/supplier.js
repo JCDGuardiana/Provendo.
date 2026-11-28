@@ -2,7 +2,7 @@ const {DataTypes} = require('sequelize');
 const sequalize = require('../config/db_con'); 
 
 const supplier = sequalize.define(
-  'product', 
+  'supplier', 
   {
     suppliers_name:{
       type: DataTypes.STRING, 
@@ -36,4 +36,4 @@ const supplier = sequalize.define(
   }
 )
 
-module.exports = supplier
+module.exports = supplier;

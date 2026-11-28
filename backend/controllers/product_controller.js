@@ -1,5 +1,4 @@
 const product = require("../models/product");
-const productController = require("../controllers/product_controller");
 const { where, Op } = require("sequelize");
 
 exports.stock_entry = async (req, res) => {
@@ -27,11 +26,11 @@ exports.stock_onhand = async (req, res) => {
 }
 
 exports.add_product = async (req, res) => {
-  const { product_name, product_code, unit, stock, cost_price, price, stock_level } = req.body;
+  const { product_name, product_brand,product_code, unit, stock, cost_price, price, stock_level } = req.body;
 
   const empty = (v) => v === undefined || v === null || v === "";
 
-  if (!product_name || !product_code || !unit ||
+  if (!product_name ||!product_brand || !product_code || !unit ||
       empty(stock) || empty(cost_price) || empty(price) || empty(stock_level)) {
     return res.status(400).json({ message: "All fields must fill up" });
   }
@@ -39,6 +38,7 @@ exports.add_product = async (req, res) => {
   try {
     const newProduct = await product.create({
       product_name,
+      product_brand,
       product_code,
       product_unit: unit,
       product_cost_price: cost_price,
@@ -65,15 +65,16 @@ exports.get_product = async (req, res) => {
     })
 
     return res.status(200).json({ newProduct })
-  }catch(error){
-    console.log(error)
-  }
+  }catch (error) {
+  console.log("Error : ", error);
+  return res.status(500).json({ message: "Something went wrong" });
+}
 }
 
 
 exports.update_product = async (req, res) => {
   const {id} = req.params; 
-  const { product_name, product_code, unit, stock, cost_price, price, stock_level } = req.body;
+  const { product_name, product_brand,product_code, unit, stock, cost_price, price, stock_level } = req.body;
 
   const empty = (v) => v === undefined || v === null || v === "";
 
@@ -96,6 +97,7 @@ exports.update_product = async (req, res) => {
 
     const result = await product.update({
       product_name,
+      product_brand,
       product_code,
       product_unit: unit,
       product_cost_price: cost_price,

@@ -74,10 +74,28 @@
           />
         </svg>
       </button>
+
+      <div
+        id="inventory-links"
+        class="sublinks hidden flex flex-col gap-1 ml-6 pl-3 border-l border-white/30 text-sm text-white font-tilt-warp"
+      >
+        <a
+          href="/inventory/stock_entry"
+          class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors"
+          >Stock Entry</a
+        >
+        <a
+          href="/inventory/stock_onhand"
+          class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors"
+          >Stock on hand</a
+        >
+      </div>
     </div>
 
     <div class="nav-links" id="dropdown-menu">
-      <button>
+      <button
+        class="flex items-center justify-between w-full px-4 py-3 rounded-lg cursor-pointer hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 transition-colors"
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
@@ -109,27 +127,10 @@
           />
         </svg>
       </button>
-    </div>
 
-    <!----->
-    <div
-      id="inventory-links"
-      class="sublinks hidden flex flex-col gap-1 ml-6 pl-3 border-l border-white/30 text-sm text-white font-tilt-warp"
-    >
-      <a
-        href="/inventory/stock_entry"
-        class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors"
-        >Stock Entry</a
-      >
-      <a
-        href="/inventory/stock_onhand"
-        class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors"
-        >Stock on hand</a
-      >
-    </div>
-
-    <div class="sublinks hidden" id="links">
-      <a href="/purchasing/suppliers"></a>
+      <div class="sublinks" id="links">
+        <a href="/purchasing/suppliers"></a>
+      </div>
     </div>
   </div>
 </nav>

@@ -7,6 +7,9 @@ const product = sequelize.define(
     product_name:{
       type: DataTypes.STRING,
       allowNull: false
+    },product_brand:{
+      type: DataTypes.STRING, 
+      allowNull: false
     },
     product_description:{
       type: DataTypes.STRING,
