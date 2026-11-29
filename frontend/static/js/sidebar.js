@@ -1,11 +1,15 @@
-function toggleInventory(){
-   const menu = document.getElementById("inventory-links"); 
-   const container = document.getElementById("dropdown-menu");
-   let arrow = document.getElementById("arrow-icon"); 
+   const dropdown = document.querySelectorAll("#dropdown-menu > button"); 
 
-   menu.classList.toggle("hidden");
 
-   const isHidden = menu.classList.contains("hidden");
-   arrow.style.transform = isHidden ? "rotate(0deg)" : "rotate(90deg)";
+   dropdown.forEach((button)=> {
+      button.addEventListener('click', () =>{
+         const sublinks = button.nextElementSibling;
+         const arrow = button.querySelector(".arrow-icon")
 
-}
+         sublinks.classList.toggle("hidden"); 
+
+         const isHidden = !sublinks.classList.contains("hidden")
+         arrow.style.transform = isHidden ? "rotate(90deg)" : ("rotate(0deg)");
+      })
+   })
+

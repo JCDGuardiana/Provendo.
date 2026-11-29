@@ -238,8 +238,6 @@ const deleteProduct = async (id, row) => {
       return;
     }
 
-
-
     row.remove();
     product.delete(id); 
     successmsg.textContent = "Deleted successfully"; 
