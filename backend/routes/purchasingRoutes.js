@@ -1,10 +1,12 @@
 const express = require("express"); 
-const router = router.express(); 
+const router = express.Router(); 
 
-const {suppliers} = require("../controllers/suppliers_controller"); 
-
+const {suppliers, add_suppliers} = require("../controllers/suppliers_controller"); 
 
 router.get("/suppliers", suppliers);
+
+
+router.post("/add_suppliers", add_suppliers);
 
 
 module.exports = router;

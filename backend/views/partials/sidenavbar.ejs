@@ -37,7 +37,6 @@
     <div class="nav-links" id="dropdown-menu">
       <button
         type="button"
-        onclick="toggleSublinks()"
         class="flex items-center justify-between w-full px-4 py-3 rounded-lg cursor-pointer hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 transition-colors"
         aria-expanded="false"
         aria-controls="inventory-links"
@@ -94,7 +93,6 @@
     <div class="nav-links" id="dropdown-menu">
       <button
         type="button"
-        onclick="toggleSublinks()"
         class="flex items-center justify-between w-full px-4 py-3 rounded-lg cursor-pointer hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 transition-colors"
         aria-expanded="false"
         aria-controls="purchasing-links"
@@ -131,8 +129,14 @@
         </svg>
       </button>
 
-      <div class="sublinks hidden">
-        <a href="/purchasing/suppliers">Suppliers</a>
+      <div
+        class="sublinks hidden flex flex-col gap-1 ml-6 pl-3 border-l border-white/30 text-sm text-white font-tilt-warp"
+      >
+        <a
+          href="/purchasing/suppliers"
+          class="px-3 py-2 rounded-md hover:bg-white/10 transition-colors"
+          >Suppliers</a
+        >
       </div>
     </div>
   </div>

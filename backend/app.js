@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const routes = require("./routes/routes")
 const inventoryRoutes = require("./routes/inventoryRoutes")
+const purchasingRoutes = require("./routes/purchasingRoutes")
 const path = require("path"); 
 const cookieParser = require("cookie-parser");
 
@@ -29,6 +30,7 @@ app.use((req, res, next) => {
 
 app.use("/api/auth", routes); 
 app.use("/inventory", inventoryRoutes);
+app.use("/purchasing", purchasingRoutes);
 
 app.get("/privacy", (req, res)=> {
   res.render("privacy", {title: "privacy policy"});
