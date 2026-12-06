@@ -94,7 +94,7 @@
         </div>
 
         <div
-          class="form-modal fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 text-accent-text"
+          class="hidden form-modal fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 text-accent-text"
         >
           <div
             class="form-wrapper flex h-150 max-h-full w-200 max-w-full flex-col rounded-md bg-white p-4"
@@ -126,7 +126,102 @@
             </div>
 
             <div class="add-suppliers-form min-h-0 flex-1 p-4">
-              <form></form>
+              <form
+                id="suppliers-form"
+                class="flex h-full flex-col gap-5"
+                action="/purchasing/add_suppliers"
+              >
+                <div class="grid grid-cols-2 gap-5">
+                  <div class="input-container flex flex-col gap-1">
+                    <label for="suppliers_name">Suppliers_name</label>
+                    <input
+                      type="text"
+                      id="suppliers_name"
+                      name="suppliers_name"
+                      placeholder="Enter suppliers name"
+                      class="rounded-md border border-gray-300 px-3 py-2"
+                    />
+                  </div>
+
+                  <div class="input-container flex flex-col gap-1">
+                    <label for="contact_person">Contact person</label>
+                    <input
+                      type="text"
+                      id="contact_person"
+                      name="contact_person"
+                      placholder="Enter contact person"
+                      class="rounded-md border border-gray-300 px-3 py-2"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-5">
+                  <div class="input-container flex flex-col gap-1">
+                    <label for="contact_email">Contact email</label>
+                    <input
+                      type="text"
+                      id="contact_email"
+                      name="contact_email"
+                      placeholder="Enter contact email"
+                      class="rounded-md border border-gray-300 px-3 py-2"
+                    />
+                  </div>
+
+                  <div class="input-container flex flex-col gap-1">
+                    <label for="contact_address">Contact address</label>
+                    <input
+                      type="text"
+                      id="contact_address"
+                      name="contact_address"
+                      placeholder="Enter contact address"
+                      class="rounded-md border border-gray-300 px-3 py-2"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-5">
+                  <div class="input-container flex flex-col gap-1">
+                    <label for="contact_number">Contact number</label>
+                    <input
+                      type="number"
+                      id="contact_number"
+                      name="contact_number"
+                      placeholder="Enter contact number"
+                      min="11"
+                      class="rounded-md border border-gray-300 px-3 py-2"
+                    />
+                  </div>
+
+                  <div class="input-container flex flex-col gap-1">
+                    <label for="category">Category</label>
+                    <input
+                      type="text"
+                      id="category"
+                      name="category"
+                      class="rounded-md border border-gray-300 px-3 py-2"
+                    />
+                  </div>
+                </div>
+
+                <div
+                  class="button-container mt-auto flex justify-end gap-3 border-t border-gray-200 pt-4"
+                >
+                  <button
+                    type="button"
+                    id="cancel-btn"
+                    class="rounded-md border border-gray-300 px-5 py-2 hover:bg-gray-50 cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    id="submit"
+                    class="rounded-md bg-primary px-5 py-2 font-medium text-white hover:opacity-90"
+                  >
+                    Add
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         </div>
