@@ -45,7 +45,7 @@
           <div class="add-button-wrapper">
             <button
               class="flex items-center gap-2 bg-blue-900 text-white px-4 py-2 rounded-lg font-medium cursor-pointer font-fragment-mono"
-              id="add_button"
+              id="addbtn"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -95,6 +95,7 @@
 
         <div
           class="hidden form-modal fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 text-accent-text"
+          id="form-modal"
         >
           <div
             class="form-wrapper flex h-150 max-h-full w-200 max-w-full flex-col rounded-md bg-white p-4"
@@ -107,6 +108,7 @@
                 type="button"
                 class="close-btn cursor-pointer"
                 aria-label="Close"
+                id="add_suppliers"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -198,6 +200,7 @@
                       type="text"
                       id="category"
                       name="category"
+                      placeholder="Category type"
                       class="rounded-md border border-gray-300 px-3 py-2"
                     />
                   </div>
